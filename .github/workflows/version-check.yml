@@ -1,14 +1,18 @@
 name: Website version check
 
-# 官网显示的版本号必须与 Selfupdate 的 macwavedata/latest.toml 一致。
+# 官网显示的版本号必须与**最新发布**一致。
 #
 # 4.6.0 发版时官网一直显示 4.5.2：版本号的主体是 i18n.js 的 8 个 'version.block'
 # （8 种语言），index.html 只有两行静态兜底，改一处看起来就「像改过了」。
 # 所以这里把它做成闸门，而不是靠发版清单里的一行字。
 #
+# 事实来源是 SummerwaveOrg/Summerwave 的最新 release tag（形如
+# v0.1.3@2026-11-29T1146Z：@ 前是版本号，@ 后是发布时间）。
+# 0.1.0 之前读的是 MacWaveOrg/Selfupdate 的 latest.toml，那个仓库已归档。
+#
 # 两种触发方式互补：
 #   - push（改了 index.html / i18n.js / 本脚本）→ 拦「改了但改错」
-#   - schedule（每天一次）→ 拦「发版了但官网没动」：Selfupdate 一变，这里就红
+#   - schedule（每天一次）→ 拦「发版了但官网没动」：一发新版这里就红
 
 on:
   push:
@@ -22,6 +26,9 @@ on:
     - cron: "23 4 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -29,12 +36,18 @@ jobs:
       - name: Checkout Pages
         uses: actions/checkout@v7
 
-      # 版本号的事实来源是 Selfupdate，不是本站。公开仓库，无需 token。
-      - name: Checkout Selfupdate
-        uses: actions/checkout@v7
-        with:
-          repository: MacWaveOrg/Selfupdate
-          path: .selfupdate
+      # 版本号的事实来源是 Summerwave 的 release，不是本站。
+      - name: Read the latest release tag
+        id: latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="$(gh release view --repo SummerwaveOrg/Summerwave --json tagName -q .tagName)"
+          if [ -z "$tag" ]; then
+            echo "🌊 读不到最新 release tag" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Compare version.block with latest.toml
-        run: python3 scripts/check_version.py --latest .selfupdate/macwavedata/latest.toml
+      - name: Compare version.block with the latest release
+        run: python3 scripts/check_version.py --tag '${{ steps.latest.outputs.tag }}'
