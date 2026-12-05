@@ -3,7 +3,7 @@
 window.MACWAVE_I18N = {
   'zh-Hans': {
     'hero.tagline': '面向 macOS 与 Linux 的包管理器，用于分发开发者日常依赖的命令行工具。',
-    'version.block': '<span class="v-line">最新版本 : 0.3.0</span> <span class="v-line">发布于 2026-12-05</span>',
+    'version.block': '<span class="v-line">最新版本 : 0.3.1</span> <span class="v-line">发布于 2026-12-05</span>',
     'about.title': '关于Summerwave',
     'about.intro': '<strong>Summerwave</strong> 是一个<strong>面向 macOS 与 Linux 的包管理器</strong>，用于分发 <strong>macOS 软件开发者</strong>日常依赖的<strong>命令行工具</strong>。',
     'why.title': '为什么选择 Summerwave',
@@ -53,7 +53,7 @@ window.MACWAVE_I18N = {
   },
   'zh-Hant': {
     'hero.tagline': '面向 macOS 與 Linux 的套件管理器，用於分發開發者日常依賴的命令列工具。',
-    'version.block': '<span class="v-line">最新版本 : 0.3.0</span> <span class="v-line">發佈於 2026-12-05</span>',
+    'version.block': '<span class="v-line">最新版本 : 0.3.1</span> <span class="v-line">發佈於 2026-12-05</span>',
     'about.title': '關於 Summerwave',
     'about.intro': '<strong>Summerwave</strong> 是一個<strong>面向 macOS 與 Linux 的套件管理器</strong>，用於分發 <strong>macOS 軟體開發者</strong>日常依賴的<strong>命令列工具</strong>。',
     'why.title': '為什麼選擇 Summerwave',
@@ -115,7 +115,7 @@ window.MACWAVE_I18N = {
   },
   fr: {
     'hero.tagline': 'Un gestionnaire de paquets pour macOS et Linux, conçu pour distribuer les outils en ligne de commande dont dépendent les développeurs macOS.',
-    'version.block': '<span class="v-line">Dernière version : 0.3.0</span> <span class="v-line">Publiée le 2026-12-05</span>',
+    'version.block': '<span class="v-line">Dernière version : 0.3.1</span> <span class="v-line">Publiée le 2026-12-05</span>',
     'about.title': 'À propos de Summerwave',
     'about.intro': '<strong>Summerwave</strong> est un <strong>gestionnaire de paquets pour macOS</strong>, conçu pour distribuer les <strong>outils en ligne de commande</strong> dont dépendent les <strong>développeurs de logiciels macOS</strong>.',
     'why.title': 'Pourquoi Summerwave',
@@ -165,7 +165,7 @@ window.MACWAVE_I18N = {
   },
   ja: {
     'hero.tagline': 'macOS / Linux 開発者が日常的に使うコマンドラインツールを配布するための、macOS 向けパッケージマネージャーです。',
-    'version.block': '<span class="v-line">最新バージョン : 0.3.0</span> <span class="v-line">2026-12-05 公開</span>',
+    'version.block': '<span class="v-line">最新バージョン : 0.3.1</span> <span class="v-line">2026-12-05 公開</span>',
     'about.title': 'Summerwave について',
     'about.intro': '<strong>Summerwave</strong> は、<strong>macOS ソフトウェア開発者</strong>が日常的に使う<strong>コマンドラインツール</strong>を配布するための<strong>macOS 向けパッケージマネージャー</strong>です。',
     'why.title': 'Summerwave を選ぶ理由',
@@ -215,7 +215,7 @@ window.MACWAVE_I18N = {
   },
   ko: {
     'hero.tagline': 'macOS 개발자가 일상적으로 사용하는 명령줄 도구를 배포하기 위한 macOS 및 Linux용 패키지 관리자입니다.',
-    'version.block': '<span class="v-line">최신 버전 : 0.3.0</span> <span class="v-line">2026-12-05 배포</span>',
+    'version.block': '<span class="v-line">최신 버전 : 0.3.1</span> <span class="v-line">2026-12-05 배포</span>',
     'about.title': 'Summerwave 소개',
     'about.intro': '<strong>Summerwave</strong>는 <strong>macOS 소프트웨어 개발자</strong>가 일상적으로 의존하는 <strong>명령줄 도구</strong>를 배포하기 위한 <strong>macOS 및 Linux용 패키지 관리자</strong>입니다.',
     'why.title': 'Summerwave를 선택하는 이유',
@@ -265,7 +265,7 @@ window.MACWAVE_I18N = {
   },
   ru: {
     'hero.tagline': 'Менеджер пакетов для macOS и Linux, созданный для распространения инструментов командной строки, которыми пользуются разработчики macOS.',
-    'version.block': '<span class="v-line">Последняя версия : 0.3.0</span> <span class="v-line">Выпущена 2026-12-05</span>',
+    'version.block': '<span class="v-line">Последняя версия : 0.3.1</span> <span class="v-line">Выпущена 2026-12-05</span>',
     'about.title': 'О Summerwave',
     'about.intro': '<strong>Summerwave</strong> — это <strong>менеджер пакетов для macOS</strong>, созданный для распространения <strong>инструментов командной строки</strong>, на которые опираются <strong>разработчики ПО для macOS</strong>.',
     'why.title': 'Почему Summerwave',
@@ -315,7 +315,7 @@ window.MACWAVE_I18N = {
   },
   de: {
     'hero.tagline': 'Ein Paketmanager für macOS und Linux, gemacht für die Kommandozeilen-Tools, auf die sich macOS-Entwickler verlassen.',
-    'version.block': '<span class="v-line">Neueste Version : 0.3.0</span> <span class="v-line">Veröffentlicht am 2026-12-05</span>',
+    'version.block': '<span class="v-line">Neueste Version : 0.3.1</span> <span class="v-line">Veröffentlicht am 2026-12-05</span>',
     'about.title': 'Über Summerwave',
     'about.intro': '<strong>Summerwave</strong> ist ein <strong>Paketmanager für macOS</strong>, der die <strong>Kommandozeilen-Tools</strong> verteilt, auf die sich <strong>macOS-Softwareentwickler</strong> verlassen.',
     'why.title': 'Warum Summerwave',
@@ -365,7 +365,7 @@ window.MACWAVE_I18N = {
   },
   es: {
     'hero.tagline': 'Un gestor de paquetes para macOS y Linux, creado para distribuir las herramientas de línea de comandos de las que dependen los desarrolladores de macOS.',
-    'version.block': '<span class="v-line">Última versión : 0.3.0</span> <span class="v-line">Publicada el 2026-12-05</span>',
+    'version.block': '<span class="v-line">Última versión : 0.3.1</span> <span class="v-line">Publicada el 2026-12-05</span>',
     'about.title': 'Acerca de Summerwave',
     'about.intro': '<strong>Summerwave</strong> es un <strong>gestor de paquetes para macOS</strong>, creado para distribuir las <strong>herramientas de línea de comandos</strong> de las que dependen los <strong>desarrolladores de software para macOS</strong>.',
     'why.title': 'Por qué Summerwave',
