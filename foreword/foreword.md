@@ -48,7 +48,7 @@ deliberate product decision rather than an omission:
 - **Support gets one shape to reason about.** When something is wrong, the location is
   known before the conversation starts.
 
-`wave basedir` prints where the current install lives.
+`wave prefix` prints where the current install lives.
 
 #### Permissions
 
