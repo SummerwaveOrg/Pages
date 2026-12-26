@@ -1,0 +1,38 @@
+# images/demo1.gif ——「Install Packages」里的那张图：`wave install ffmpeg`
+#
+# 录制：在 Pages/ 目录下 `vhs scripts/demo/package.tape`
+# 依赖：vhs + ttyd（brew install vhs ttyd）
+#
+# 画面里的输出由 scripts/demo/package.py + install.py 回放（文案/配色/进度条格式取自
+# Summerwave 0.4.3 的真实输出），所以不联网、不改本机安装，每次录出来都一样。
+# 回放程序的说明见 replay.py 开头。
+Output "images/demo1.gif"
+
+Set Theme "TokyoNight"
+Set Shell "zsh"
+Set FontFamily "Menlo"
+Set FontSize 15
+Set Width 780
+Set Height 536
+Set Padding 18
+Set WindowBar Colorful
+Set WindowBarSize 32
+Set BorderRadius 10
+Set Framerate 20
+Set PlaybackSpeed 1.5
+Set TypingSpeed 45ms
+
+# 提示符设成文档里的样子，不留录制机器的用户名和主机名；
+# PATH 前面放 scripts/demo/shim，让 `wave` 走到回放程序
+Hide
+Type 'export PATH="$PWD/scripts/demo/shim:$PATH"; cd ~; unsetopt PROMPT_SP; export PROMPT="you@macbook %~ %% "'
+Enter
+Type "clear"
+Enter
+Sleep 300ms
+Show
+
+Sleep 600ms
+Type "wave install ffmpeg"
+Enter
+Sleep 16s

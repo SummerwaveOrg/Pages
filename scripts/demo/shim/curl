@@ -1,0 +1,13 @@
+#!/bin/sh
+# 录制用垫片：拦下 releases 上的 install.sh，把「回放脚本」写到 -o 给的位置。
+# 这样 tape 里敲的仍是文档里那条 curl 命令，画面里却不需要真的联网。
+out=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -o) out=$2; shift 2 ;;
+        *) shift ;;
+    esac
+done
+[ -n "$out" ] || { echo "curl shim: no -o given" >&2; exit 1; }
+here=$(cd "$(dirname "$0")/.." && pwd)
+printf '#!/bin/sh\nexec python3 "%s/install.py"\n' "$here" > "$out"

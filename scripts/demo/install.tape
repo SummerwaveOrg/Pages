@@ -1,0 +1,39 @@
+# images/demo2.gif ——「Install Summerwave」里的那张图：跑安装器
+#
+# 录制：在 Pages/ 目录下 `vhs scripts/demo/install.tape`
+# 依赖：vhs + ttyd（brew install vhs ttyd）
+#
+# 敲的是文档里的那条 curl 命令；scripts/demo/shim/curl 把它换成回放程序，
+# 于是不联网也能录到一样的画面（见 scripts/demo/package.py + install.py）。
+Output "images/demo2.gif"
+
+Set Theme "TokyoNight"
+Set Shell "zsh"
+Set FontFamily "Menlo"
+Set FontSize 15
+Set Width 780
+Set Height 536
+Set Padding 18
+Set WindowBar Colorful
+Set WindowBarSize 32
+Set BorderRadius 10
+Set Framerate 20
+Set PlaybackSpeed 1.5
+Set TypingSpeed 25ms
+
+Hide
+Type 'export PATH="$PWD/scripts/demo/shim:$PATH"; cd ~; unsetopt PROMPT_SP; export PROMPT="you@macbook %~ %% "'
+Enter
+Type "clear"
+Enter
+Sleep 300ms
+Show
+
+Sleep 600ms
+Type "curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh && /bin/bash install.sh"
+Enter
+Wait+Screen@30s /Continue\? \[Y\/n\]/
+Sleep 500ms
+Type "Y"
+Enter
+Sleep 22s

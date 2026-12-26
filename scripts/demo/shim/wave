@@ -1,0 +1,5 @@
+#!/bin/sh
+# 录制用垫片：`wave …` 换成 package.py 回放，画面才是可重复的
+# （不联网、不改本机安装）。放在 PATH 前面即可 —— 见 ../package.tape。
+here=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 "$here/package.py" "$@"
