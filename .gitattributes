@@ -1,0 +1,4 @@
+# GitHub 语言统计（git-linguist）：
+# 旧版存档页不计入；i18n.js 是翻译词典（数据表），不算手写代码。
+classic.html linguist-detectable=false
+i18n.js linguist-detectable=false

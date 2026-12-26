@@ -672,7 +672,7 @@ pre {
     box-shadow: var(--glass-edge), 0 0 0 3px rgba(56, 189, 248, 0.16);
 }
 
-.pkg-search svg { flex: none; color: var(--muted); }
+.pkg-search .icon { color: var(--muted); }
 
 .pkg-search input {
     flex: 1 1 auto;
@@ -895,6 +895,27 @@ pre {
     }
 }
 
+/* ===== 图标 =====
+   顶部工具按钮与搜索框的图标改为 CSS mask（内联 SVG 移出了 HTML），
+   颜色跟随 currentColor，尺寸由 --icon-size 决定。 */
+.icon {
+    display: block;
+    flex: none;
+    width: var(--icon-size, 18px);
+    height: var(--icon-size, 18px);
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.icon--search { --icon-size: 16px; }
+.icon--palette { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M12%203a9%209%200%201%200%200%2018c1.1%200%201.8-.8%201.8-1.8%200-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2%200-1%20.8-1.8%201.8-1.8H17a4%204%200%200%200%204-4c0-4.4-4-8-9-8z%22%3E%3C%2Fpath%3E%20%3Ccircle%20cx%3D%227.5%22%20cy%3D%2211.5%22%20r%3D%221.1%22%3E%3C%2Fcircle%3E%20%3Ccircle%20cx%3D%2211%22%20cy%3D%227.5%22%20r%3D%221.1%22%3E%3C%2Fcircle%3E%20%3Ccircle%20cx%3D%2215.5%22%20cy%3D%229.5%22%20r%3D%221.1%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E"); }
+.icon--globe { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%3E%3C%2Fcircle%3E%20%3Cpath%20d%3D%22M3%2012h18%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M12%203a15%2015%200%200%201%200%2018a15%2015%200%200%201%200-18z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M12%203a6%206%200%200%201%200%2018a6%206%200%200%201%200-18z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M12%203a9%209%200%200%201%200%2018a9%209%200%200%201%200-18z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+.icon--docs { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%203v5h5%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M9%2013h6%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M9%2017h4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+.icon--handbook { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M12%206.5C10.4%205.1%208.4%204.5%206%204.5H3v13h3c2.4%200%204.4.6%206%202%201.6-1.4%203.6-2%206-2h3v-13h-3c-2.4%200-4.4.6-6%202z%22%3E%3C%2Fpath%3E%20%3Cpath%20d%3D%22M12%206.5v13%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+.icon--social { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%203.5H11.5A2.5%202.5%200%200%201%2014%206V10.5A2.5%202.5%200%200%201%2011.5%2013H7.4L4.8%2015.4V13H3.5A2.5%202.5%200%200%201%201%2010.5V6A2.5%202.5%200%200%201%203.5%203.5Z%22%2F%3E%20%3Cpath%20d%3D%22M12.5%209H19.5A2.5%202.5%200%200%201%2022%2011.5V16A2.5%202.5%200%200%201%2019.5%2018.5V20.6L16.9%2018.5H12.5A2.5%202.5%200%200%201%2010%2016V11.5A2.5%202.5%200%200%201%2012.5%209Z%22%2F%3E%3C%2Fsvg%3E"); }
+.icon--search { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%227%22%3E%3C%2Fcircle%3E%20%3Cpath%20d%3D%22M20%2020l-3.5-3.5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+
 /* ===== 液态玻璃表面 =====
    code 块与终端卡片保持原来的实底；这些是页面上的「面」：
    半透明底 + 模糊折射 + 左上高光 + 细亮边。 */
@@ -961,6 +982,10 @@ pre {
 }
 
 @media (max-width: 460px) {
+    /* 品牌文字太挤时收起，只留图标，避免顶栏溢出产生横向滚动 */
+    .brand span { display: none; }
+    .lang { gap: 6px; }
+    .lang__btn { width: 34px; height: 34px; }
     pre { font-size: 0.82rem; }
     pre, .chips { padding-left: 16px; padding-right: 16px; }
     .term pre { font-size: 0.72rem; }
