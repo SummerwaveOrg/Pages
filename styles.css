@@ -924,7 +924,8 @@ pre {
 @media (max-width: 900px) {
     .hero__inner {
         grid-template-columns: 1fr;
-        grid-template-areas: "head" "term" "meta";
+        /* 窄屏：安装命令放到版本胶囊下面 */
+        grid-template-areas: "head" "meta" "term";
         gap: 24px;
     }
     .hero__head, .hero__meta { text-align: center; }
