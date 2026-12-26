@@ -555,15 +555,16 @@ pre {
     left: 16px;
     top: 50%;
     transform: translateY(-50%);
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #04101f;
-    background: linear-gradient(135deg, var(--accent-2), var(--teal));
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #cfe0fa;
+    background: rgba(74, 144, 226, 0.14);
+    border: 1px solid var(--line-strong);
 }
 
 .os {
