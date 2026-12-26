@@ -735,25 +735,6 @@ pre {
 
 /* 社区入口：胶囊按钮 */
 
-/* ===== 新版同步：Hero 里的安装命令 ===== */
-.hero__install {
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto 22px;
-}
-
-.hero__install-label {
-    margin: 0 0 8px;
-    font-size: 0.95rem;
-    opacity: 0.85;
-    color: #a0b0d0;
-    text-align: center;
-}
-
-.hero__install pre {
-    font-size: 0.86rem;
-}
-
 /* ===== 新版同步：支持软件包的搜索框 ===== */
 .pkg-search {
     display: flex;
