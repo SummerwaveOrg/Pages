@@ -287,10 +287,21 @@ Linux: /home/linuxwave/.linuxwave</pre>
                 </section>
             </div>
 
-            <section class="block">
+            <section class="block" id="packages">
                 <h2 data-i18n="supported.title">Supported Packages</h2>
                 <p data-i18n="supported.order">(Listed in alphabetical order)</p>
-                <div class="chips">            <span>7zz</span>
+                <div class="pkg-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.5-3.5"></path>
+                    </svg>
+                    <input id="pkgSearch" type="search" autocomplete="off" spellcheck="false"
+                           placeholder="Search packages…" aria-label="Search packages"
+                           data-i18n-placeholder="supported.search" data-i18n-aria-label="supported.search">
+                    <span class="pkg-count" id="pkgCount" aria-live="polite"></span>
+                </div>
+                <p class="pkg-empty" id="pkgEmpty" data-i18n="supported.empty" hidden>No package matches “{q}”.</p>
+                <div class="chips" id="pkgList">            <span>7zz</span>
             <span>act</span>
             <span>actionlint</span>
             <span>age</span>
@@ -707,6 +718,18 @@ Linux: /home/linuxwave/.linuxwave</pre>
             langItems.forEach(function (item) {
                 item.setAttribute('aria-checked', String(item.dataset.lang === lang));
             });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
+                const value = dict[node.getAttribute('data-i18n-placeholder')];
+                if (value != null) node.setAttribute('placeholder', value);
+            });
+
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(function (node) {
+                const value = dict[node.getAttribute('data-i18n-aria-label')];
+                if (value != null) node.setAttribute('aria-label', value);
+            });
+
+            document.dispatchEvent(new CustomEvent('sw:languagechange', { detail: lang }));
         }
 
         function detectLanguage() {
@@ -781,6 +804,51 @@ Linux: /home/linuxwave/.linuxwave</pre>
             });
 
             applyLanguage(detectLanguage());
+        })();
+
+        /* ---- 支持的软件包：客户端过滤 ----
+         * 列表只有一百多个名字、又都在页面里，浏览器里过滤就够了，
+         * 不引入任何搜索服务（无第三方请求、无索引构建、断网也能用）。 */
+        (function () {
+            const input = document.getElementById('pkgSearch');
+            const list = document.getElementById('pkgList');
+            const empty = document.getElementById('pkgEmpty');
+            const count = document.getElementById('pkgCount');
+            if (!input || !list || !empty) return;
+
+            const items = Array.prototype.slice.call(list.querySelectorAll('span'));
+
+            function emptyTemplate() {
+                const dict = I18N[document.documentElement.lang] || {};
+                return dict['supported.empty'] || 'No package matches “{q}”.';
+            }
+
+            function applyFilter() {
+                const raw = input.value.trim();
+                const query = raw.toLowerCase();
+                let shown = 0;
+                items.forEach(function (item) {
+                    const hit = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+                    item.hidden = !hit;
+                    if (hit) shown += 1;
+                });
+                list.classList.toggle('is-filtered', !!query);
+                count.textContent = query ? shown + ' / ' + items.length : '';
+                empty.hidden = shown !== 0;
+                if (!shown) empty.textContent = emptyTemplate().replace('{q}', raw);
+            }
+
+            input.addEventListener('input', applyFilter);
+            input.addEventListener('search', applyFilter);
+            input.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && input.value) {
+                    event.preventDefault();
+                    input.value = '';
+                    applyFilter();
+                }
+            });
+            document.addEventListener('sw:languagechange', applyFilter);
+            applyFilter();
         })();
 
     </script>
