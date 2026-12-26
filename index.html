@@ -157,6 +157,18 @@
                 <p class="note" data-i18n="install.bashNote">
                     (If you are using bash instead of zsh, run <code class="ic">source ~/.bashrc</code>)
                 </p>
+                <p data-i18n="install.ci">
+                    <code class="ic">install.sh</code> also runs unattended: <code class="ic">--ci</code> skips every prompt and installs into the fixed location, so it needs passwordless sudo or root:
+                </p>
+                <div class="code-container has-copy-btn">
+                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy">
+                        <div class="copy-icon">
+                            <div class="square-back"></div>
+                            <div class="square-front"></div>
+                        </div>
+                    </button>
+                    <pre><span class="code-dollar">$</span> curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh &amp;&amp; /bin/bash install.sh --ci</pre>
+                </div>
                 <p class="handbook" data-i18n="install.handbook">
                     We recommend reading the handbook after installing.
                     <a href="foreword/foreword" style="color: #4a90e2;">Read it here</a>.
