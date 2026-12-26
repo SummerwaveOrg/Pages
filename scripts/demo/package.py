@@ -40,13 +40,14 @@ def download_bar(name, total_mb, seconds=7.0):
     """
     cols = shutil.get_terminal_size((80, 24)).columns
     overhead = 2 + 1 + len(name) + 1 + 1 + 4 + 1 + len(f"{total_mb:.1f}/{total_mb:.1f} MB") + 3 + 7
-    width = max(20, min(45, cols - overhead - 2))
+    width = max(20, min(45, cols - overhead))
 
     frames = max(2, int(seconds * FPS))
     sys.stdout.write("\x1b[?25l")
     for i in range(frames + 1):
         frac = i / frames
-        filled = int(round(frac * width))
+        sub = frac * width
+        filled = int(sub)
         pct = int(frac * 100)
         done = total_mb * frac
         if frac <= 0:
@@ -57,8 +58,9 @@ def download_bar(name, total_mb, seconds=7.0):
             bar = GREY + "━" * width + RESET
             eta = "0:00:00"
         else:
-            bar = (BRIGHT_RED + "━" * filled + RESET
-                   + BRIGHT_RED + "╸" + RESET
+            # 填充按整格走，格子的头部用半格符号收尾：过半是亮色 ╸，否则灰色 ╺
+            tip = BRIGHT_RED + "╸" + RESET if sub - filled >= 0.5 else GREY + "╺" + RESET
+            bar = (BRIGHT_RED + "━" * filled + RESET + tip
                    + GREY + "━" * (width - filled - 1) + RESET)
             left = int(round((1 - frac) * seconds))
             eta = f"0:00:{left:02d}"
