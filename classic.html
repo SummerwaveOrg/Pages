@@ -87,40 +87,6 @@
             <strong>Summerwave</strong> is a <strong>package manager for macOS</strong>, built to distribute the <strong>command-line tools</strong> that <strong>macOS software developers</strong> rely on.
         </p>
 
-        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="install.prompt">
-            In the terminal, run:
-        </p>
-        <div class="code-container has-copy-btn">
-            <button class="copy-btn" onclick="copyCode(this)">
-                <div class="copy-icon">
-                    <div class="square-back"></div>
-                    <div class="square-front"></div>
-                </div>
-            </button>
-            <pre><span class="code-dollar">$</span> curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh &amp;&amp; /bin/bash install.sh</pre>
-        </div>
-
-        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="why.title">Why Summerwave</h2>
-        <ul style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9; padding-left: 1.2em;" data-i18n="why.items">
-            <li><strong>Small on disk.</strong> The installer fetches individual files rather than cloning the repository, and there is no package cache to keep in sync.</li>
-            <li><strong>One command per package.</strong> Common tools are installed by name, without hunting for release pages.</li>
-            <li><strong>Versioned by design.</strong> Every binary lives under <code class="ic">package@version</code>, so several versions coexist and none of them shadow a system tool.</li>
-            <li><strong>Optional unversioned links.</strong> <code class="ic">wave link &lt;package&gt;</code> creates a plain <code class="ic">package</code> shortcut that points at the highest installed version and re-points itself whenever versions are installed or removed.</li>
-            <li><strong>Isolated by construction.</strong> Everything Summerwave installs stays inside its own directories; it never overwrites or links against macOS system libraries, so even a major macOS upgrade leaves it intact.</li>
-            <li><strong>No stale metadata.</strong> Package data is read from the <code class="ic">SummerwaveOrg/SeaLane</code> repository at request time.</li>
-            <li><strong>Checksum before extraction.</strong> A package whose SHA256 is missing or does not match is refused, never installed with a warning.</li>
-            <li><strong>Resumable downloads.</strong> An interrupted transfer continues with <code class="ic">-C</code>.</li>
-            <li><strong>Transparent implementation.</strong> Python and Shell only. The interpreter is bundled, so no runtime has to be installed and no behaviour is hidden behind one.</li>
-            <li><strong>Dependencies handled for you.</strong> Packages that need libraries declare them; Summerwave installs, tracks and removes those libraries by reference count.</li>
-        </ul>
-
-        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="supportedOs.title">Supported Versions</h2>
-        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 1; font-weight: bold; color: #ffffff;" data-i18n="supportedOs.value">
-            macOS Intel: Ventura 13 and above<br>
-            macOS Apple Silicon: Sequoia 15 and above<br>
-            Linux: x86_64 and arm64
-        </p>
-
         <h2 id="install" style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px; scroll-margin-top: 80px;" data-i18n="install.title">Install Summerwave</h2>
 
         <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="install.prompt">
@@ -173,6 +139,27 @@
                 </p>
             </div>
         </div>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="why.title">Why Summerwave</h2>
+        <ul style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9; padding-left: 1.2em;" data-i18n="why.items">
+            <li><strong>Small on disk.</strong> The installer fetches individual files rather than cloning the repository, and there is no package cache to keep in sync.</li>
+            <li><strong>One command per package.</strong> Common tools are installed by name, without hunting for release pages.</li>
+            <li><strong>Versioned by design.</strong> Every binary lives under <code class="ic">package@version</code>, so several versions coexist and none of them shadow a system tool.</li>
+            <li><strong>Optional unversioned links.</strong> <code class="ic">wave link &lt;package&gt;</code> creates a plain <code class="ic">package</code> shortcut that points at the highest installed version and re-points itself whenever versions are installed or removed.</li>
+            <li><strong>Isolated by construction.</strong> Everything Summerwave installs stays inside its own directories; it never overwrites or links against macOS system libraries, so even a major macOS upgrade leaves it intact.</li>
+            <li><strong>No stale metadata.</strong> Package data is read from the <code class="ic">SummerwaveOrg/SeaLane</code> repository at request time.</li>
+            <li><strong>Checksum before extraction.</strong> A package whose SHA256 is missing or does not match is refused, never installed with a warning.</li>
+            <li><strong>Resumable downloads.</strong> An interrupted transfer continues with <code class="ic">-C</code>.</li>
+            <li><strong>Transparent implementation.</strong> Python and Shell only. The interpreter is bundled, so no runtime has to be installed and no behaviour is hidden behind one.</li>
+            <li><strong>Dependencies handled for you.</strong> Packages that need libraries declare them; Summerwave installs, tracks and removes those libraries by reference count.</li>
+        </ul>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="supportedOs.title">Supported Versions</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 1; font-weight: bold; color: #ffffff;" data-i18n="supportedOs.value">
+            macOS Intel: Ventura 13 and above<br>
+            macOS Apple Silicon: Sequoia 15 and above<br>
+            Linux: x86_64 and arm64
+        </p>
 
         <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="uninstall.title">Uninstall Summerwave</h2>
         <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="uninstall.body">
