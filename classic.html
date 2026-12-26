@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Summerwave</title>
+    <link rel="stylesheet" href="classic.css">
+</head>
+<body>
+
+    <!-- 右上角：语言 / 文档 / 社区 -->
+    <div class="lang" id="lang">
+        <a class="lang__btn" id="styleBtn" href="index.html" aria-label="New look" title="New look" data-i18n-aria-label="style.new">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"></path>
+                    <circle cx="7.5" cy="11.5" r="1.1"></circle>
+                    <circle cx="11" cy="7.5" r="1.1"></circle>
+                    <circle cx="15.5" cy="9.5" r="1.1"></circle>
+                </svg>
+        </a>
+        <div class="lang__group" id="langGroup">
+            <button class="lang__btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M3 12h18"></path>
+                    <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"></path>
+                    <path d="M12 3a6 6 0 0 1 0 18a6 6 0 0 1 0-18z"></path>
+                    <path d="M12 3a9 9 0 0 1 0 18a9 9 0 0 1 0-18z"></path>
+                </svg>
+            </button>
+            <ul class="lang__menu" id="langMenu" role="menu" hidden>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="zh-Hans">简体中文<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="zh-Hant">繁體中文<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="en">English<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="fr">Français<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="ja">日本語<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="ko">한국어<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="ru">Русский<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="de">Deutsch<span class="lang__check" aria-hidden="true">✓</span></button></li>
+                <li><button class="lang__item" type="button" role="menuitemradio" data-lang="es">Español<span class="lang__check" aria-hidden="true">✓</span></button></li>
+            </ul>
+        </div>
+        <a class="lang__btn" id="docsBtn" href="https://docs.summerwave.org" aria-label="Documentation" title="Documentation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 3v5h5"></path>
+                <path d="M9 13h6"></path>
+                <path d="M9 17h4"></path>
+            </svg>
+        </a>
+        <a class="lang__btn" id="manualBtn" href="foreword/foreword" aria-label="Handbook" title="Handbook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6.5C10.4 5.1 8.4 4.5 6 4.5H3v13h3c2.4 0 4.4.6 6 2 1.6-1.4 3.6-2 6-2h3v-13h-3c-2.4 0-4.4.6-6 2z"></path>
+                <path d="M12 6.5v13"></path>
+            </svg>
+        </a>
+        <a class="lang__btn" id="socialBtn" href="https://social.summerwave.org" aria-label="Summerwave community" title="Summerwave community">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 3.5H11.5A2.5 2.5 0 0 1 14 6V10.5A2.5 2.5 0 0 1 11.5 13H7.4L4.8 15.4V13H3.5A2.5 2.5 0 0 1 1 10.5V6A2.5 2.5 0 0 1 3.5 3.5Z"/>
+                <path d="M12.5 9H19.5A2.5 2.5 0 0 1 22 11.5V16A2.5 2.5 0 0 1 19.5 18.5V20.6L16.9 18.5H12.5A2.5 2.5 0 0 1 10 16V11.5A2.5 2.5 0 0 1 12.5 9Z"/>
+            </svg>
+        </a>
+    </div>
+
+    <header class="hero">
+        <div class="hero__brand">
+            <img src="images/logo.png" alt="Summerwave" class="hero__logo" width="512" height="512">
+            <h1 class="hero__title">Summerwave</h1>
+        </div>
+        <p class="tagline" data-i18n="hero.tagline">A package manager for macOS and Linux, built for the command-line tools developers rely on.</p>
+
+        <div class="version-block" data-i18n="version.block">
+            <span class="v-line">Latest Version : 0.4.2</span>
+            <span class="v-line">Release on 2026-12-24</span>
+        </div>
+
+        <div class="hero__actions">
+            <a href="https://github.com/SummerwaveOrg/Summerwave/releases" class="btn-github" data-i18n="github.button">View On GitHub</a>
+            <a href="https://sw.summerwave.org" class="link-team" data-i18n="team.link">Explore Summerwave Team</a>
+        </div>
+    </header>
+
+    <div class="content-section" style="padding: 20px; color: #ffffff; text-align: left;">
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px;" data-i18n="about.title">About Summerwave</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="about.intro">
+            <strong>Summerwave</strong> is a <strong>package manager for macOS</strong>, built to distribute the <strong>command-line tools</strong> that <strong>macOS software developers</strong> rely on.
+        </p>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="why.title">Why Summerwave</h2>
+        <ul style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9; padding-left: 1.2em;" data-i18n="why.items">
+            <li><strong>Small on disk.</strong> The installer fetches individual files rather than cloning the repository, and there is no package cache to keep in sync.</li>
+            <li><strong>One command per package.</strong> Common tools are installed by name, without hunting for release pages.</li>
+            <li><strong>Versioned by design.</strong> Every binary lives under <code class="ic">package@version</code>, so several versions coexist and none of them shadow a system tool.</li>
+            <li><strong>Optional unversioned links.</strong> <code class="ic">wave link &lt;package&gt;</code> creates a plain <code class="ic">package</code> shortcut that points at the highest installed version and re-points itself whenever versions are installed or removed.</li>
+            <li><strong>Isolated by construction.</strong> Everything Summerwave installs stays inside its own directories; it never overwrites or links against macOS system libraries, so even a major macOS upgrade leaves it intact.</li>
+            <li><strong>No stale metadata.</strong> Package data is read from the <code class="ic">SummerwaveOrg/SeaLane</code> repository at request time.</li>
+            <li><strong>Checksum before extraction.</strong> A package whose SHA256 is missing or does not match is refused, never installed with a warning.</li>
+            <li><strong>Resumable downloads.</strong> An interrupted transfer continues with <code class="ic">-C</code>.</li>
+            <li><strong>Transparent implementation.</strong> Python and Shell only. The interpreter is bundled, so no runtime has to be installed and no behaviour is hidden behind one.</li>
+            <li><strong>Dependencies handled for you.</strong> Packages that need libraries declare them; Summerwave installs, tracks and removes those libraries by reference count.</li>
+        </ul>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="supportedOs.title">Supported Versions</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 1; font-weight: bold; color: #ffffff;" data-i18n="supportedOs.value">
+            macOS Intel: Ventura 13 and above<br>
+            macOS Apple Silicon: Sequoia 15 and above<br>
+            Linux: x86_64 and arm64
+        </p>
+
+        <h2 id="install" style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px; scroll-margin-top: 80px;" data-i18n="install.title">Install Summerwave</h2>
+
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="install.prompt">
+            In the terminal, run:
+        </p>
+        <div class="code-container has-copy-btn">
+            <button class="copy-btn" onclick="copyCode(this)">
+                <div class="copy-icon">
+                    <div class="square-back"></div>
+                    <div class="square-front"></div>
+                </div>
+            </button>
+            <pre><span class="code-dollar">$</span> curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh &amp;&amp; /bin/bash install.sh</pre>
+        </div>
+        <p style="margin: 10px 0 0 0; font-size: 1rem; line-height: 1.5; color: #a0b0d0; font-style: italic;" data-i18n="install.bashNote">
+            (If you are using bash instead of zsh, run <code class="ic">source ~/.bashrc</code>)
+        </p>
+
+        <p style="margin: 16px 0 0 0; font-size: 1.05rem; line-height: 1.6; font-weight: 600;" data-i18n="install.handbook">
+            We recommend reading the handbook after installing.
+            <a href="foreword/foreword" style="color: #4a90e2;">Read it here</a>.
+        </p>
+
+        <div class="split2">
+            <figure>
+                <img src="images/demo2.gif" width="780" height="536" loading="lazy"
+                     alt="Running the Summerwave installer: it states the install path, asks once to confirm, then fetches the update commands and the bundled Python environment.">
+            </figure>
+            <div class="split2-side">
+                <p class="env-requirements" data-i18n="install.requirements">
+                    Requirements: macOS Intel — Ventura 13 or later; macOS Apple Silicon — Sequoia 15 or later; Xcode Command Line Tools. Linux — x86_64 or arm64.<br>
+                    You do not need to install Python — Summerwave bundles its own interpreter.
+                </p>
+
+                <p class="env-requirements" data-i18n="install.sourceNote">
+                    This repository holds source, not an installation. Running <code class="ic">wave</code> from inside a clone, or adding directories from the clone to <code class="ic">PATH</code>, fails by design.
+                </p>
+            </div>
+        </div>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="uninstall.title">Uninstall Summerwave</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="uninstall.body">
+            To completely remove Summerwave from your system, run the following command in your terminal:
+        </p>
+        <div class="code-container has-copy-btn">
+            <button class="copy-btn" onclick="copyCode(this)">
+                <div class="copy-icon">
+                    <div class="square-back"></div>
+                    <div class="square-front"></div>
+                </div>
+            </button>
+            <pre><span class="code-dollar">$</span> /bin/bash -c "$(curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/uninstall.sh)"</pre>
+        </div>
+
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="verify.uninstallScript">
+            <code class="ic">uninstall.sh</code> is scriptable: <code class="ic">--force</code> skips the confirmation, which otherwise needs a terminal (use <code class="ic">--force</code> in CI):
+        </p>
+        <div class="code-container has-copy-btn">
+            <button class="copy-btn" onclick="copyCode(this)">
+                <div class="copy-icon">
+                    <div class="square-back"></div>
+                    <div class="square-front"></div>
+                </div>
+            </button>
+            <pre><span class="code-dollar">$</span> /bin/bash -c "$(curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/uninstall.sh)" -- --force</pre>
+        </div>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="dirs.title">Download Directory</h2>
+        <div class="code-container">
+            <pre>macOS: /opt/macwave
+Linux: /home/linuxwave/.linuxwave</pre>
+        </div>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="pkgInstall.title">Install Packages</h2>
+        <div class="split2">
+            <figure>
+                <img src="images/demo1.gif" width="780" height="536" loading="lazy"
+                     alt="wave install ffmpeg: version info is fetched, the SHA256 is verified, the package is extracted and checked, and ffmpeg@9.0.2 is installed and linked.">
+            </figure>
+            <div class="split2-side">
+                <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="pkgInstall.body">
+                    One command downloads, verifies, unpacks and links a package — and checks its SHA256 before anything is installed:
+                </p>
+                <div class="code-container has-copy-btn">
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <div class="copy-icon">
+                            <div class="square-back"></div>
+                            <div class="square-front"></div>
+                        </div>
+                    </button>
+                    <pre><span class="code-dollar">$</span> wave install ffmpeg</pre>
+                </div>
+                <p style="font-size: 1.05rem; line-height: 1.6; opacity: 0.85;" data-i18n="pkgInstall.search">
+                    Not sure of the name? <code class="ic">wave search &lt;keyword&gt;</code> searches the index and <code class="ic">wave info &lt;package&gt;</code> shows the detail. There is no silent replacement: the version you ask for is the version you get, so pinning is <code class="ic">wave install ffmpeg@6.0</code>.
+                </p>
+            </div>
+        </div>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="symlink.title">Symlink Management</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="symlink.intro">
+            Since Summerwave 2.4, once a versionless link exists, Summerwave keeps it pointing at the right version on its own:
+        </p>
+        <ol style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9; padding-left: 1.6em;" data-i18n="symlink.rules">
+            <li>If the highest version is uninstalled, the versionless link moves to the highest version that remains, and the uninstalled version's own link goes with it.</li>
+            <li>An install re-points the versionless link at the version it just installed; add <code class="ic">--no-link</code> to that install to skip this.</li>
+            <li>If a package has no versions left at all, the versionless link is removed.</li>
+            <li>A versioned name is always callable, whether or not a versionless link exists.</li>
+        </ol>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="symlink.manual">
+            A manual <code class="ic">wave unlink {package_name}</code> is remembered: a later uninstall will not re-create the link for that package.
+        </p>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="mirrors.title">Mirrors</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6;" data-i18n="mirrors.body">
+            Officially verified mirror:<br>
+            <a href="https://mirror.repohub.top" class="link-mirror" target="_blank" rel="noopener">https://mirror.repohub.top</a>
+        </p>
+
+        <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="dev.title">For Developers</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6;" data-i18n="dev.body">
+            See <a href="https://docs.summerwave.org" class="link-docs" target="_blank" rel="noopener">docs.summerwave.org</a>
+        </p>
+
+<h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="supported.title">Supported Packages</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="supported.order">(Listed in alphabetical order)</p>
+        <div class="pkg-list">
+            <span>7zz</span>
+            <span>act</span>
+            <span>actionlint</span>
+            <span>age</span>
+            <span>aria2c</span>
+            <span>ast-grep</span>
+            <span>atuin</span>
+            <span>autoconf</span>
+            <span>bat</span>
+            <span>batt</span>
+            <span>broot</span>
+            <span>btm</span>
+            <span>btop</span>
+            <span>bun</span>
+            <span>checkra1n</span>
+            <span>chezmoi</span>
+            <span>choma</span>
+            <span>circleci</span>
+            <span>cloc</span>
+            <span>cloudflared</span>
+            <span>cmake</span>
+            <span>columbula</span>
+            <span>cosign</span>
+            <span>delta</span>
+            <span>deno</span>
+            <span>difft</span>
+            <span>direnv</span>
+            <span>dive</span>
+            <span>docker-compose</span>
+            <span>doggo</span>
+            <span>dtc</span>
+            <span>duckdb</span>
+            <span>dust</span>
+            <span>exiftool</span>
+            <span>eza</span>
+            <span>fd</span>
+            <span>ffmpeg</span>
+            <span>fileicon</span>
+            <span>fish</span>
+            <span>flyctl</span>
+            <span>fx</span>
+            <span>fzf</span>
+            <span>gbash</span>
+            <span>gh</span>
+            <span>git</span>
+            <span>git-lfs</span>
+            <span>gitleaks</span>
+            <span>gitui</span>
+            <span>gleam</span>
+            <span>glow</span>
+            <span>gmakeinfo</span>
+            <span>go</span>
+            <span>golangci-lint</span>
+            <span>gpatch</span>
+            <span>gpg</span>
+            <span>gping</span>
+            <span>grpcurl</span>
+            <span>gtar</span>
+            <span>gurl</span>
+            <span>gwget</span>
+            <span>hadolint</span>
+            <span>hamc</span>
+            <span>helm</span>
+            <span>htop</span>
+            <span>hurl</span>
+            <span>hx</span>
+            <span>hyperfine</span>
+            <span>ipsw</span>
+            <span>java</span>
+            <span>jj</span>
+            <span>jless</span>
+            <span>jq</span>
+            <span>just</span>
+            <span>k9s</span>
+            <span>kind</span>
+            <span>kubecolor</span>
+            <span>kubeconform</span>
+            <span>kubectx</span>
+            <span>kustomize</span>
+            <span>lazydocker</span>
+            <span>lazygit</span>
+            <span>ldid</span>
+            <span>lefthook</span>
+            <span>linuxwave</span>
+            <span>lsd</span>
+            <span>m4</span>
+            <span>macmon</span>
+            <span>mint</span>
+            <span>mise</span>
+            <span>mkcert</span>
+            <span>mlr</span>
+            <span>ncdu</span>
+            <span>nnn</span>
+            <span>node</span>
+            <span>nu</span>
+            <span>nvim</span>
+            <span>oh-my-posh</span>
+            <span>ollama</span>
+            <span>palera1n</span>
+            <span>pandoc</span>
+            <span>pipx</span>
+            <span>protoc</span>
+            <span>pwsh</span>
+            <span>pyenv</span>
+            <span>raku</span>
+            <span>rclone</span>
+            <span>restic</span>
+            <span>rg</span>
+            <span>robinsing</span>
+            <span>ruff</span>
+            <span>scala</span>
+            <span>scc</span>
+            <span>sccache</span>
+            <span>shellcheck</span>
+            <span>shfmt</span>
+            <span>sk</span>
+            <span>skopeo</span>
+            <span>sops</span>
+            <span>spf</span>
+            <span>starship</span>
+            <span>stern</span>
+            <span>syncthing</span>
+            <span>task</span>
+            <span>taskwarrior-tui</span>
+            <span>tectonic</span>
+            <span>testdisk</span>
+            <span>tldr</span>
+            <span>tmux</span>
+            <span>tofu</span>
+            <span>tokei</span>
+            <span>tree</span>
+            <span>trivy</span>
+            <span>trollrestore</span>
+            <span>tsc</span>
+            <span>ty</span>
+            <span>typst</span>
+            <span>uv</span>
+            <span>v</span>
+            <span>vhs</span>
+            <span>watchexec</span>
+            <span>websocat</span>
+            <span>xcbeautify</span>
+            <span>xclogparser</span>
+            <span>xcodegen</span>
+            <span>xh</span>
+            <span>yazi</span>
+            <span>yq</span>
+            <span>yt-dlp</span>
+            <span>zellij</span>
+            <span>zig</span>
+            <span>zoxide</span>
+        </div>
+
+                <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="license.title">License</h2>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="license.body">
+            Summerwave is released under the <a href="LICENSE.txt"><strong>Apache License 2.0</strong></a>.
+        </p>
+
+    </div>
+
+    <div class="contact-section">
+        <h2 data-i18n="contact.title">Contact Us</h2>
+        <div class="contact-divider"></div>
+        <div class="contact-items">
+            <div class="contact-item">
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/SummerwaveOrg" target="_blank">@SummerwaveOrg</a>
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">Twitter</span>
+                <a href="https://twitter.com/MacWaveOrg" target="_blank">@MacWaveOrg</a>
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">Email</span>
+                <a href="mailto:macwaveorg@outlook.com">macwaveorg@outlook.com</a>
+            </div>
+        </div>
+        <div class="contact-hint" data-i18n="contact.hint">Click the links to open.</div>
+    </div>
+
+        <!-- 用户协议：正文不在这里，见 agreement/ 下按语言命名的文件
+         （agreement.md 为英文，其余 agreement-<lang>.md，映射见 AGREEMENT_FILES）。
+         点下面那个按钮就地阅读；没有 JS 时给一条直链。正文单独成文件有两个好处：
+         页面不再背着 12 KB 的静态文本，而且终端可以 curl 直接读到。
+         注意：安装器从 4.7 起**不再**弹出协议确认（那道闸门已删除），所以这里是
+         「使用即表示接受」的告知，不是安装流程里的一步。 -->
+    <div class="disclaimer-container" id="agreement">
+        <div class="disclaimer">
+            <p data-i18n="agreement.notice">
+                Using Summerwave means you accept the
+                <button class="lic-link" type="button" onclick="openAgreement()">User Agreement</button>
+                (last updated 2026-11-27, Summerwave 0.1.0). Read it in full before using Summerwave or
+                any of its software packages; if you do not accept it, do not use them.
+            </p>
+            <noscript>
+                <p>
+                    <a href="agreement/agreement.md">User Agreement (English)</a> ·
+                    <a href="agreement/agreement-zh.md">用户协议（中文）</a>
+                </p>
+            </noscript>
+        </div>
+    </div>
+
+    <div class="lic-overlay" id="lic-overlay" onclick="if (event.target === this) closeAgreement()">
+        <div class="lic-dialog" role="dialog" aria-modal="true" aria-labelledby="lic-title">
+            <div class="lic-head">
+                <h3 id="lic-title">User Agreement</h3>
+                <button class="lic-close" type="button" onclick="closeAgreement()" aria-label="Close">×</button>
+            </div>
+            <div class="lic-body" id="lic-body">Loading…</div>
+            <p class="lic-note">
+                <span data-i18n="agreement.note">Fetched verbatim from the agreement file published with this site.</span>
+                <a id="lic-src" href="agreement/agreement.md" target="_blank" rel="noopener"><span data-i18n="agreement.source">Source</span></a>
+            </p>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script>
+        function copyCode(btn) {
+            const pre = btn.parentElement.querySelector('pre');
+            if (!pre) return;
+            let text = pre.textContent;
+            // 多行代码块里每一行都可能带 "$ " 提示符，逐行剥离（单行块行为不变）
+            text = text.replace(/^\$\s/gm, '');
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+
+        /* ---- 用户协议查看 ----
+         *
+         * 直接取两个纯文本文件的原文，不读页面渲染结果 —— 读者要读的是协议本身。
+         *
+         * 顺序是「同源优先，远端兜底」：agreement/ 就是此刻部署的这一份，让它赢
+         * 才算数；只有它取不到（本地存了一份 HTML、或镜像站没同步该目录）才去
+         * 远端。raw.githubusercontent 在部分网络下会被直接重置，jsDelivr 有缓存
+         * 滞后，所以前者排在前面。
+         */
+        const AGREEMENT_SOURCES = [
+            'agreement/',
+            'https://raw.githubusercontent.com/SummerwaveOrg/Pages/HEAD/agreement/',
+            'https://fastly.jsdelivr.net/gh/SummerwaveOrg/Pages@main/agreement/'
+        ];
+
+        /* 各语言对应的协议文件；译本取不到时统一回落到英文原件。 */
+        const AGREEMENT_FILES = {
+            'zh-Hans': 'agreement-zh.md',
+            'zh-Hant': 'agreement-zh-Hant.md',
+            en: 'agreement.md',
+            fr: 'agreement-fr.md',
+            ja: 'agreement-ja.md',
+            ko: 'agreement-ko.md',
+            ru: 'agreement-ru.md',
+            de: 'agreement-de.md',
+            es: 'agreement-es.md'
+        };
+
+        const AGREEMENT_ORIGIN_TIMEOUT = 4000;
+        const AGREEMENT_REMOTE_TIMEOUT = 8000;
+
+        let agreementTrigger = null;
+
+        function fetchAgreementFile(base, file, timeoutMs) {
+            const url = base + file;
+            const ctl = new AbortController();
+            const timer = setTimeout(function () { ctl.abort(); }, timeoutMs);
+            return fetch(url, { cache: 'no-cache', signal: ctl.signal })
+                .then(function (res) {
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.text().then(function (text) { return { text: text, url: url }; });
+                })
+                .catch(function (err) {
+                    clearTimeout(timer);
+                    throw err;
+                });
+        }
+
+        function loadAgreement(file) {
+            return fetchAgreementFile(AGREEMENT_SOURCES[0], file, AGREEMENT_ORIGIN_TIMEOUT)
+                .catch(function () {
+                    return Promise.any(AGREEMENT_SOURCES.slice(1).map(function (base) {
+                        return fetchAgreementFile(base, file, AGREEMENT_REMOTE_TIMEOUT);
+                    }));
+                });
+        }
+
+        /* 只认两种最简 Markdown：# 标题、空行分段。协议文件里就这两样，够用。
+         *
+         * 用 DOM 节点 + textContent 拼，不用 innerHTML：这份文本来自网络
+         * （同源失败时会去远端取），拼进页面就等于把一个远程文件当 HTML 执行。
+         */
+        function renderAgreement(text) {
+            const body = document.getElementById('lic-body');
+            body.textContent = '';
+            text.split(/\n[ \t]*\n/).forEach(function (block) {
+                const chunk = block.trim();
+                if (!chunk) return;
+                const heading = /^(#{1,3})\s+(.*)$/.exec(chunk);
+                if (heading) {
+                    const h = document.createElement('h4');
+                    h.textContent = heading[2];
+                    body.appendChild(h);
+                    return;
+                }
+                const para = document.createElement('p');
+                para.textContent = chunk.replace(/\n/g, ' ');
+                body.appendChild(para);
+            });
+        }
+
+        function openAgreement() {
+            const overlay = document.getElementById('lic-overlay');
+            const body = document.getElementById('lic-body');
+            const title = document.getElementById('lic-title');
+            const src = document.getElementById('lic-src');
+            const closeBtn = document.querySelector('.lic-close');
+            const lang = document.documentElement.lang;
+            const dict = I18N[lang] || {};
+            const file = AGREEMENT_FILES[lang] || 'agreement.md';
+
+            agreementTrigger = document.activeElement;
+            title.textContent = dict['agreement.dialogTitle'] || 'User Agreement';
+            closeBtn.setAttribute('aria-label', dict['agreement.close'] || 'Close');
+            src.href = AGREEMENT_SOURCES[0] + file;
+            body.textContent = dict['agreement.loading'] || 'Loading…';
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+
+            /* 各语言读对应译本；译本取不到就退回英文原文 —— 让读者对着一个
+               错误框，比读到英文更糟。 */
+            loadAgreement(file)
+                .catch(function () {
+                    if (file === 'agreement.md') throw new Error('none');
+                    return loadAgreement('agreement.md');
+                })
+                .then(function (hit) {
+                    renderAgreement(hit.text);
+                    src.href = hit.url;
+                })
+                .catch(function () {
+                    body.textContent = dict['agreement.loadError'] ||
+                        'Could not load the agreement from any mirror. ' +
+                        'Open the link below instead.';
+                });
+        }
+
+        function closeAgreement() {
+            const overlay = document.getElementById('lic-overlay');
+            if (!overlay || !overlay.classList.contains('open')) return;
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+            if (agreementTrigger && agreementTrigger.focus) agreementTrigger.focus();
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeAgreement();
+        });
+
+        /* ---- 语言切换 ----
+         *
+         * 英文原文留在 HTML 里（没有 JS 也能读），其余语言在 i18n.js。
+         * 切换时按 data-i18n 覆盖 innerHTML；缺翻译的 key 回落到英文原文。
+         */
+        const LANGUAGES = ['zh-Hans', 'zh-Hant', 'en', 'fr', 'ja', 'ko', 'ru', 'de', 'es'];
+        const I18N = window.MACWAVE_I18N || {};
+
+        const ORIGINAL_HTML = new Map();
+        document.querySelectorAll('[data-i18n]').forEach(function (node) {
+            ORIGINAL_HTML.set(node, node.innerHTML);
+        });
+
+        const langGroup = document.getElementById('langGroup');
+        const langBtn = document.getElementById('langBtn');
+        const langMenu = document.getElementById('langMenu');
+        const langItems = Array.prototype.slice.call(langMenu.querySelectorAll('[data-lang]'));
+        const docsBtn = document.getElementById('docsBtn');
+        const manualBtn = document.getElementById('manualBtn');
+        const socialBtn = document.getElementById('socialBtn');
+        const styleBtn = document.getElementById('styleBtn');
+
+        function applyLanguage(lang) {
+            const dict = I18N[lang] || {};
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(function (node) {
+                const key = node.getAttribute('data-i18n');
+                const value = dict[key] != null ? dict[key] : ORIGINAL_HTML.get(node);
+                if (value != null) node.innerHTML = value;
+            });
+
+            const label = dict.label || 'Language';
+            langBtn.setAttribute('aria-label', label);
+            langBtn.title = label;
+
+            const docsLabel = dict['docs.title'] || 'Documentation';
+            docsBtn.setAttribute('aria-label', docsLabel);
+            docsBtn.title = docsLabel;
+
+            const manualLabel = dict['foreword.title'] || 'Handbook';
+            manualBtn.setAttribute('aria-label', manualLabel);
+            manualBtn.title = manualLabel;
+            manualBtn.href = (lang === 'zh-Hans' || lang === 'zh-Hant')
+                ? 'foreword/foreword-zh'
+                : 'foreword/foreword';
+
+            const socialLabel = dict['community.title'] || 'Summerwave community';
+            socialBtn.setAttribute('aria-label', socialLabel);
+            socialBtn.title = socialLabel;
+
+            const styleLabel = dict['style.new'] || 'New look';
+            styleBtn.setAttribute('aria-label', styleLabel);
+            styleBtn.title = styleLabel;
+
+            langItems.forEach(function (item) {
+                item.setAttribute('aria-checked', String(item.dataset.lang === lang));
+            });
+        }
+
+        function detectLanguage() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem('macwave.lang') || localStorage.getItem('macwave-lang');
+            } catch (e) { /* file:// 下可能不可用 */ }
+            if (saved && LANGUAGES.indexOf(saved) !== -1) return saved;
+
+            const list = (navigator.languages && navigator.languages.length)
+                ? navigator.languages
+                : [navigator.language || 'en'];
+            for (let i = 0; i < list.length; i++) {
+                const tag = String(list[i]).toLowerCase();
+                if (tag.indexOf('zh') === 0) {
+                    return /hant|tw|hk|mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+                }
+                if (tag.indexOf('fr') === 0) return 'fr';
+                if (tag.indexOf('de') === 0) return 'de';
+                if (tag.indexOf('es') === 0) return 'es';
+                if (tag.indexOf('ru') === 0) return 'ru';
+                if (tag.indexOf('ja') === 0) return 'ja';
+                if (tag.indexOf('ko') === 0) return 'ko';
+                if (tag.indexOf('en') === 0) return 'en';
+            }
+            return 'en';
+        }
+
+        (function () {
+            function closeMenu(refocus) {
+                if (langMenu.hidden) return;
+                langMenu.hidden = true;
+                langBtn.setAttribute('aria-expanded', 'false');
+                if (refocus) langBtn.focus({ preventScroll: true });
+            }
+
+            function openMenu() {
+                langMenu.hidden = false;
+                langBtn.setAttribute('aria-expanded', 'true');
+                const active = langMenu.querySelector('[aria-checked="true"]') || langItems[0];
+                if (active) active.focus({ preventScroll: true });
+            }
+
+            langBtn.addEventListener('click', function () {
+                if (langMenu.hidden) openMenu();
+                else closeMenu(true);
+            });
+
+            langItems.forEach(function (item, index) {
+                item.addEventListener('click', function () {
+                    applyLanguage(item.dataset.lang);
+                    try { localStorage.setItem('macwave.lang', item.dataset.lang); } catch (e) {}
+                    closeMenu(true);
+                });
+
+                item.addEventListener('keydown', function (event) {
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        const step = event.key === 'ArrowDown' ? 1 : -1;
+                        langItems[(index + step + langItems.length) % langItems.length]
+                            .focus({ preventScroll: true });
+                    }
+                });
+            });
+
+            document.addEventListener('pointerdown', function (event) {
+                if (!langGroup.contains(event.target)) closeMenu(false);
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeMenu(true);
+            });
+
+            applyLanguage(detectLanguage());
+        })();
+
+    </script>
+
+</body>
+</html>

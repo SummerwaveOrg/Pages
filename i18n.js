@@ -53,6 +53,8 @@ window.MACWAVE_I18N = {
     'agreement.close': '关闭',
     'github.button': '在 GitHub 上查看',
     'team.link': '浏览 Summerwave 团队',
+    'style.classic': '经典外观',
+    'style.new': '新版外观',
   },
   'zh-Hant': {
     'hero.tagline': '面向 macOS 與 Linux 的套件管理器，用於分發開發者日常依賴的命令列工具。',
@@ -106,6 +108,8 @@ window.MACWAVE_I18N = {
     'agreement.close': '關閉',
     'github.button': '在 GitHub 上檢視',
     'team.link': '瀏覽 Summerwave 團隊',
+    'style.classic': '經典外觀',
+    'style.new': '新版外觀',
   },
   en: {
     'label': 'Language',
@@ -171,6 +175,8 @@ window.MACWAVE_I18N = {
     'agreement.close': 'Fermer',
     'github.button': 'Voir sur GitHub',
     'team.link': 'Découvrir l’équipe Summerwave',
+    'style.classic': 'Apparence classique',
+    'style.new': 'Nouvelle apparence',
   },
   ja: {
     'hero.tagline': 'macOS / Linux 開発者が日常的に使うコマンドラインツールを配布するための、macOS 向けパッケージマネージャーです。',
@@ -224,6 +230,8 @@ window.MACWAVE_I18N = {
     'agreement.close': '閉じる',
     'github.button': 'GitHub で見る',
     'team.link': 'Summerwave チームを見る',
+    'style.classic': 'クラシック表示',
+    'style.new': '新しいデザイン',
   },
   ko: {
     'hero.tagline': 'macOS 개발자가 일상적으로 사용하는 명령줄 도구를 배포하기 위한 macOS 및 Linux용 패키지 관리자입니다.',
@@ -277,6 +285,8 @@ window.MACWAVE_I18N = {
     'agreement.close': '닫기',
     'github.button': 'GitHub에서 보기',
     'team.link': 'Summerwave 팀 둘러보기',
+    'style.classic': '클래식 디자인',
+    'style.new': '새 디자인',
   },
   ru: {
     'hero.tagline': 'Менеджер пакетов для macOS и Linux, созданный для распространения инструментов командной строки, которыми пользуются разработчики macOS.',
@@ -330,6 +340,8 @@ window.MACWAVE_I18N = {
     'agreement.close': 'Закрыть',
     'github.button': 'Открыть на GitHub',
     'team.link': 'Познакомиться с командой Summerwave',
+    'style.classic': 'Классический вид',
+    'style.new': 'Новый вид',
   },
   de: {
     'hero.tagline': 'Ein Paketmanager für macOS und Linux, gemacht für die Kommandozeilen-Tools, auf die sich macOS-Entwickler verlassen.',
@@ -383,6 +395,8 @@ window.MACWAVE_I18N = {
     'agreement.close': 'Schließen',
     'github.button': 'Auf GitHub ansehen',
     'team.link': 'Das Summerwave-Team entdecken',
+    'style.classic': 'Klassische Ansicht',
+    'style.new': 'Neue Ansicht',
   },
   es: {
     'hero.tagline': 'Un gestor de paquetes para macOS y Linux, creado para distribuir las herramientas de línea de comandos de las que dependen los desarrolladores de macOS.',
@@ -436,5 +450,7 @@ window.MACWAVE_I18N = {
     'agreement.close': 'Cerrar',
     'github.button': 'Ver en GitHub',
     'team.link': 'Conocer al equipo de Summerwave',
+    'style.classic': 'Aspecto clásico',
+    'style.new': 'Aspecto nuevo',
   }
 };

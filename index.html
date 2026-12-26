@@ -16,6 +16,14 @@
                 <span>Summerwave</span>
             </a>
             <div class="lang" id="lang">
+                <a class="lang__btn" id="classicBtn" href="classic.html" aria-label="Classic look" title="Classic look" data-i18n-aria-label="style.classic" data-i18n-title="style.classic">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"></path>
+                    <circle cx="7.5" cy="11.5" r="1.1"></circle>
+                    <circle cx="11" cy="7.5" r="1.1"></circle>
+                    <circle cx="15.5" cy="9.5" r="1.1"></circle>
+                </svg>
+                </a>
         <div class="lang__group" id="langGroup">
             <button class="lang__btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -715,14 +723,11 @@ Linux: /home/linuxwave/.linuxwave</pre>
                 item.setAttribute('aria-checked', String(item.dataset.lang === lang));
             });
 
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
-                const value = dict[node.getAttribute('data-i18n-placeholder')];
-                if (value != null) node.setAttribute('placeholder', value);
-            });
-
-            document.querySelectorAll('[data-i18n-aria-label]').forEach(function (node) {
-                const value = dict[node.getAttribute('data-i18n-aria-label')];
-                if (value != null) node.setAttribute('aria-label', value);
+            [['data-i18n-placeholder', 'placeholder'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-title', 'title']].forEach(function (pair) {
+                document.querySelectorAll('[' + pair[0] + ']').forEach(function (node) {
+                    const value = dict[node.getAttribute(pair[0])];
+                    if (value != null) node.setAttribute(pair[1], value);
+                });
             });
 
             document.dispatchEvent(new CustomEvent('sw:languagechange', { detail: lang }));
