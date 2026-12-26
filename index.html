@@ -188,11 +188,21 @@
             padding: 0 22px;
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
-            gap: 42px;
-            align-items: center;
+            grid-template-areas:
+                "head term"
+                "meta term";
+            gap: 26px 42px;
+            align-items: start;
         }
 
-        .hero__copy { text-align: left; }
+        .hero__head { grid-area: head; text-align: left; }
+        .hero__meta {
+            grid-area: meta;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+        }
 
         .hero__brand {
             display: flex;
@@ -227,7 +237,7 @@
         }
 
         .tagline {
-            margin: 0 0 24px;
+            margin: 0;
             max-width: 30em;
             font-size: clamp(1.05rem, 1.5vw, 1.25rem);
             color: #c7d8f5;
@@ -294,6 +304,8 @@
 
         /* 终端卡片 */
         .term {
+            grid-area: term;
+            align-self: center;
             position: relative;
             background: linear-gradient(180deg, #0d1e3c, #081428);
             border: 1px solid var(--line-strong);
@@ -314,6 +326,13 @@
         .term__bar span:nth-child(3) { background: #28c840; }
 
         .term .code-container { margin: 0; }
+
+        .term__label {
+            margin: 0 0 8px;
+            padding: 0 4px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
 
         .term pre {
             background: transparent;
@@ -813,8 +832,13 @@
         #install { scroll-margin-top: 84px; }
 
         @media (max-width: 900px) {
-            .hero__inner { grid-template-columns: 1fr; gap: 30px; }
-            .hero__copy { text-align: center; }
+            .hero__inner {
+                grid-template-columns: 1fr;
+                grid-template-areas: "head" "term" "meta";
+                gap: 24px;
+            }
+            .hero__head, .hero__meta { text-align: center; }
+            .hero__meta { align-items: center; }
             .hero__brand { justify-content: center; }
             .tagline { margin-left: auto; margin-right: auto; }
             .hero__cta { justify-content: center; }
@@ -904,24 +928,17 @@
         <section class="hero">
             <div class="hero__glow" aria-hidden="true"></div>
             <div class="hero__inner">
-                <div class="hero__copy">
+                <div class="hero__head">
                     <div class="hero__brand">
                         <img src="images/logo.png" alt="Summerwave" class="hero__logo" width="512" height="512">
                         <h1 class="hero__title">Summerwave</h1>
                     </div>
                     <p class="tagline" data-i18n="hero.tagline">A package manager for macOS and Linux, built for the command-line tools developers rely on.</p>
-                    <div class="hero__cta">
-                        <a href="https://github.com/SummerwaveOrg/Summerwave/releases" class="btn-primary" data-i18n="github.button">View On GitHub</a>
-                        <a href="https://sw.summerwave.org" class="btn-ghost" data-i18n="team.link">Explore Summerwave Team</a>
-                    </div>
-                    <div class="version-block" data-i18n="version.block">
-                        <span class="v-line">Latest Version : 0.4.2</span>
-                        <span class="v-line">Release on 2026-12-24</span>
-                    </div>
                 </div>
 
                 <div class="term">
                     <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p class="term__label" data-i18n="install.prompt">In the terminal, run:</p>
                     <div class="code-container has-copy-btn">
                         <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy">
                             <div class="copy-icon">
@@ -930,6 +947,17 @@
                             </div>
                         </button>
                         <pre><span class="code-dollar">$</span> curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh &amp;&amp; /bin/bash install.sh</pre>
+                    </div>
+                </div>
+
+                <div class="hero__meta">
+                    <div class="hero__cta">
+                        <a href="https://github.com/SummerwaveOrg/Summerwave/releases" class="btn-primary" data-i18n="github.button">View On GitHub</a>
+                        <a href="https://sw.summerwave.org" class="btn-ghost" data-i18n="team.link">Explore Summerwave Team</a>
+                    </div>
+                    <div class="version-block" data-i18n="version.block">
+                        <span class="v-line">Latest Version : 0.4.2</span>
+                        <span class="v-line">Release on 2026-12-24</span>
                     </div>
                 </div>
             </div>
