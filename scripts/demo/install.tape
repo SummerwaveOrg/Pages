@@ -11,14 +11,14 @@ Output "images/demo2.gif"
 # 换成别的主题会把颜色重映射一遍，和真实终端里看到的对不上
 Set Theme "Terminal Basic"
 Set Shell "zsh"
-Set FontFamily "Menlo"
-Set FontSize 15
-Set Width 780
-Set Height 536
-Set Padding 18
+Set FontFamily "SF Mono"
+Set FontSize 29
+Set Width 1560
+Set Height 1072
+Set Padding 36
 Set WindowBar Colorful
-Set WindowBarSize 32
-Set BorderRadius 10
+Set WindowBarSize 64
+Set BorderRadius 20
 Set Framerate 20
 Set PlaybackSpeed 1.5
 Set TypingSpeed 25ms
