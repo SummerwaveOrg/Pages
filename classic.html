@@ -69,6 +69,19 @@
         </div>
         <p class="tagline" data-i18n="hero.tagline">A package manager for macOS and Linux, built for the command-line tools developers rely on.</p>
 
+        <div class="hero__install">
+            <p class="hero__install-label" data-i18n="install.prompt">In the terminal, run:</p>
+            <div class="code-container has-copy-btn">
+                <button class="copy-btn" onclick="copyCode(this)">
+                    <div class="copy-icon">
+                        <div class="square-back"></div>
+                        <div class="square-front"></div>
+                    </div>
+                </button>
+                <pre><span class="code-dollar">$</span> curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh &amp;&amp; /bin/bash install.sh</pre>
+            </div>
+        </div>
+
         <div class="version-block" data-i18n="version.block">
             <span class="v-line">Latest Version : 0.4.2</span>
             <span class="v-line">Release on 2026-12-24</span>
@@ -125,6 +138,19 @@
         <p style="margin: 10px 0 0 0; font-size: 1rem; line-height: 1.5; color: #a0b0d0; font-style: italic;" data-i18n="install.bashNote">
             (If you are using bash instead of zsh, run <code class="ic">source ~/.bashrc</code>)
         </p>
+
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="install.ci">
+            <code class="ic">install.sh</code> also runs unattended: <code class="ic">--ci</code> skips every prompt and installs into the fixed location, so it needs passwordless sudo or root; add <code class="ic">--raw</code> for plain output in logs:
+        </p>
+        <div class="code-container has-copy-btn">
+            <button class="copy-btn" onclick="copyCode(this)">
+                <div class="copy-icon">
+                    <div class="square-back"></div>
+                    <div class="square-front"></div>
+                </div>
+            </button>
+            <pre><span class="code-dollar">$</span> curl -fsSL https://github.com/SummerwaveOrg/Summerwave/releases/latest/download/install.sh -o install.sh &amp;&amp; /bin/bash install.sh --ci</pre>
+        </div>
 
         <p style="margin: 16px 0 0 0; font-size: 1.05rem; line-height: 1.6; font-weight: 600;" data-i18n="install.handbook">
             We recommend reading the handbook after installing.
@@ -233,7 +259,18 @@ Linux: /home/linuxwave/.linuxwave</pre>
 
 <h2 style="font-size: 1.8rem; border-bottom: 2px solid #4a90e2; padding-bottom: 10px; margin-top: 40px;" data-i18n="supported.title">Supported Packages</h2>
         <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;" data-i18n="supported.order">(Listed in alphabetical order)</p>
-        <div class="pkg-list">
+        <div class="pkg-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input id="pkgSearch" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="Search packages…" aria-label="Search packages"
+                   data-i18n-placeholder="supported.search" data-i18n-aria-label="supported.search">
+            <span class="pkg-count" id="pkgCount" aria-live="polite"></span>
+        </div>
+        <p class="pkg-empty" id="pkgEmpty" data-i18n="supported.empty" hidden>No package matches “{q}”.</p>
+        <div class="pkg-list" id="pkgList">
             <span>7zz</span>
             <span>act</span>
             <span>actionlint</span>
@@ -401,10 +438,6 @@ Linux: /home/linuxwave/.linuxwave</pre>
             <div class="contact-item">
                 <span class="contact-label">GitHub</span>
                 <a href="https://github.com/SummerwaveOrg" target="_blank">@SummerwaveOrg</a>
-            </div>
-            <div class="contact-item">
-                <span class="contact-label">Twitter</span>
-                <a href="https://twitter.com/MacWaveOrg" target="_blank">@MacWaveOrg</a>
             </div>
             <div class="contact-item">
                 <span class="contact-label">Email</span>
@@ -659,6 +692,15 @@ Linux: /home/linuxwave/.linuxwave</pre>
             langItems.forEach(function (item) {
                 item.setAttribute('aria-checked', String(item.dataset.lang === lang));
             });
+
+            [['data-i18n-placeholder', 'placeholder'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-title', 'title']].forEach(function (pair) {
+                document.querySelectorAll('[' + pair[0] + ']').forEach(function (node) {
+                    const value = dict[node.getAttribute(pair[0])];
+                    if (value != null) node.setAttribute(pair[1], value);
+                });
+            });
+
+            document.dispatchEvent(new CustomEvent('sw:languagechange', { detail: lang }));
         }
 
         function detectLanguage() {
@@ -733,6 +775,49 @@ Linux: /home/linuxwave/.linuxwave</pre>
             });
 
             applyLanguage(detectLanguage());
+        })();
+
+        /* ---- 支持的软件包：客户端过滤 ----
+         * 与新版页面一致：列表全在页面里，浏览器里过滤即可，不引入搜索服务。 */
+        (function () {
+            const input = document.getElementById('pkgSearch');
+            const list = document.getElementById('pkgList');
+            const empty = document.getElementById('pkgEmpty');
+            const count = document.getElementById('pkgCount');
+            if (!input || !list || !empty) return;
+
+            const items = Array.prototype.slice.call(list.querySelectorAll('span'));
+
+            function emptyTemplate() {
+                const dict = I18N[document.documentElement.lang] || {};
+                return dict['supported.empty'] || 'No package matches “{q}”.';
+            }
+
+            function applyFilter() {
+                const raw = input.value.trim();
+                const query = raw.toLowerCase();
+                let shown = 0;
+                items.forEach(function (item) {
+                    const hit = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+                    item.hidden = !hit;
+                    if (hit) shown += 1;
+                });
+                count.textContent = query ? shown + ' / ' + items.length : '';
+                empty.hidden = shown !== 0;
+                if (!shown) empty.textContent = emptyTemplate().replace('{q}', raw);
+            }
+
+            input.addEventListener('input', applyFilter);
+            input.addEventListener('search', applyFilter);
+            input.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && input.value) {
+                    event.preventDefault();
+                    input.value = '';
+                    applyFilter();
+                }
+            });
+            document.addEventListener('sw:languagechange', applyFilter);
+            applyFilter();
         })();
 
     </script>

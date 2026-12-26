@@ -734,3 +734,76 @@ pre {
 }
 
 /* 社区入口：胶囊按钮 */
+
+/* ===== 新版同步：Hero 里的安装命令 ===== */
+.hero__install {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 22px;
+}
+
+.hero__install-label {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    opacity: 0.85;
+    color: #a0b0d0;
+    text-align: center;
+}
+
+.hero__install pre {
+    font-size: 0.86rem;
+}
+
+/* ===== 新版同步：支持软件包的搜索框 ===== */
+.pkg-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 0 14px;
+    height: 42px;
+    max-width: 420px;
+    background-color: #0f1a30;
+    border: 1px solid #3a4a6a;
+    border-radius: 10px;
+    color: #d4d4d4;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pkg-search:focus-within {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.25);
+}
+
+.pkg-search svg { flex: none; color: #8fa5c8; }
+
+.pkg-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.pkg-search input::placeholder { color: #8095b8; opacity: 0.9; }
+
+.pkg-count {
+    flex: none;
+    font-size: 0.8rem;
+    color: #8fa5c8;
+    font-variant-numeric: tabular-nums;
+}
+
+.pkg-empty {
+    margin: 12px 0 0 !important;
+    color: #8fa5c8 !important;
+    font-size: 0.95rem !important;
+}
+
+.pkg-list span[hidden] { display: none; }
