@@ -298,6 +298,7 @@ img { max-width: 100%; }
 .version-block {
     display: inline-flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 6px 14px;
     padding: 7px 16px;
     border: 1px solid var(--line);
