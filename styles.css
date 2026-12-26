@@ -29,6 +29,8 @@
         inset -1px 0 0 rgba(125, 211, 252, 0.07);
     --glass-shadow: 0 10px 26px rgba(2, 8, 22, 0.38), 0 1px 3px rgba(0, 0, 0, 0.25);
     --glass-blur: blur(26px) saturate(180%);
+    /* 代码/终端字体：和 brew.sh 代码块同一套（ui-monospace → SF Mono → Monaco…） */
+    --mono: "ui-monospace", "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
     --radius: 18px;
     --column: 1120px;
     --nav-h: 64px;
@@ -348,7 +350,7 @@ img { max-width: 100%; }
     border: 0;
     box-shadow: none;
     padding: 4px 4px 4px 4px;
-    font-size: 0.92rem;
+    font-size: 1.05rem;
 }
 
 .term .code-container.has-copy-btn pre { padding-right: 52px; }
@@ -433,8 +435,8 @@ pre {
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
     color: #d4e2f7;
-    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
-    font-size: 0.9rem;
+    font-family: var(--mono);
+    font-size: 1.05rem;
     line-height: 1.55;
     white-space: pre-wrap;
     word-break: normal;
@@ -450,6 +452,7 @@ pre {
 .code-dollar { color: var(--accent-2); font-weight: 700; }
 
 .ic {
+    font-family: var(--mono);
     background-color: rgba(56, 189, 248, 0.14);
     padding: 2px 6px;
     border-radius: 5px;
@@ -720,7 +723,7 @@ pre {
 }
 
 .chips span {
-    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-family: var(--mono);
     font-size: 0.84rem;
     line-height: 1.5;
     padding: 4px 10px;
