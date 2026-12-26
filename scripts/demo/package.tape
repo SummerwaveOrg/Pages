@@ -8,7 +8,9 @@
 # 回放程序的说明见 replay.py 开头。
 Output "images/demo1.gif"
 
-Set Theme "TokyoNight"
+# 白底 + 标准 ANSI 配色：wave 用的就是 31/32/33/35/36/90/91 这些基本色，
+# 换成别的主题会把颜色重映射一遍，和真实终端里看到的对不上
+Set Theme "Terminal Basic"
 Set Shell "zsh"
 Set FontFamily "Menlo"
 Set FontSize 15
