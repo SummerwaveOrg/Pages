@@ -15,6 +15,19 @@
     --line-strong: rgba(96, 150, 230, 0.42);
     --code-bg: #091732;
     --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    /* 液态玻璃表面：左上光斑 + 斜向镜面反光 + 冷暖极淡的底，配合 backdrop-filter 透出后景 */
+    --glass-fill:
+        radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.10), transparent 48%),
+        linear-gradient(112deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 20%, transparent 38%),
+        linear-gradient(160deg, rgba(190, 224, 255, 0.06), rgba(120, 170, 255, 0.015) 44%, rgba(45, 212, 191, 0.03) 100%);
+    --glass-border: rgba(255, 255, 255, 0.20);
+    --glass-edge:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        inset 1px 0 0 rgba(186, 228, 255, 0.10),
+        inset -1px 0 0 rgba(125, 211, 252, 0.07);
+    --glass-shadow: 0 10px 26px rgba(2, 8, 22, 0.38), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --glass-blur: blur(26px) saturate(180%);
     --radius: 18px;
     --column: 1120px;
     --nav-h: 64px;
@@ -52,10 +65,11 @@ img { max-width: 100%; }
     height: var(--nav-h);
     display: flex;
     align-items: center;
-    background: rgba(5, 11, 24, 0.72);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
-    border-bottom: 1px solid var(--line);
+    background: rgba(6, 14, 30, 0.55);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .topbar__in {
@@ -522,7 +536,7 @@ pre {
     transition: opacity 0.18s ease;
 }
 
-.cards li:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+.cards li:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.32); box-shadow: var(--glass-edge), 0 16px 34px rgba(2, 8, 22, 0.45); }
 .cards li:hover::before { opacity: 1; }
 .cards li strong { color: #fff; font-weight: 650; }
 
@@ -821,6 +835,29 @@ pre {
         animation-range: entry 0% entry 40%;
     }
 }
+
+/* ===== 液态玻璃表面 =====
+   code 块与终端卡片保持原来的实底；这些是页面上的「面」：
+   半透明底 + 模糊折射 + 左上高光 + 细亮边。 */
+.cards li,
+.steps li,
+.note-card,
+.duo .block,
+.chips,
+.contact__card,
+.os,
+.version-block,
+.disclaimer {
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+.note-card { border-left: 3px solid var(--accent-2); }
+.chips span { border-color: rgba(255, 255, 255, 0.12); }
+.os { border-color: var(--glass-border); }
 
 /* ===== 响应式 ===== */
 #install { scroll-margin-top: 84px; }
