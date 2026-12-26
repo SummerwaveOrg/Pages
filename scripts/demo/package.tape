@@ -1,12 +1,13 @@
 # images/demo1.gif ——「Install Packages」里的那张图：`wave install ffmpeg`
 #
-# 录制：在 Pages/ 目录下 `vhs scripts/demo/package.tape`
+# 录制：`scripts/demo/record.sh package|install`（vhs 录 mp4 → chrome.py 叠外壳 → ffmpeg 转 GIF）
+# 单独用 vhs 只出没有外壳的 mp4。原命令：在 Pages/ 目录下 `vhs scripts/demo/package.tape`
 # 依赖：vhs + ttyd（brew install vhs ttyd）
 #
 # 画面里的输出由 scripts/demo/package.py + install.py 回放（文案/配色/进度条格式取自
 # Summerwave 0.4.3 的真实输出），所以不联网、不改本机安装，每次录出来都一样。
 # 回放程序的说明见 replay.py 开头。
-Output "images/demo1.gif"
+Output "/tmp/sw-demo1.mp4"
 
 # 白底 + 标准 ANSI 配色：wave 用的就是 31/32/33/35/36/90/91 这些基本色，
 # 换成别的主题会把颜色重映射一遍，和真实终端里看到的对不上
@@ -17,9 +18,6 @@ Set FontSize 29
 Set Width 1560
 Set Height 1072
 Set Padding 36
-Set WindowBar Colorful
-Set WindowBarSize 64
-Set BorderRadius 20
 Set Framerate 20
 Set PlaybackSpeed 1.5
 Set TypingSpeed 45ms
