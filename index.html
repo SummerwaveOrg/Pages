@@ -790,6 +790,25 @@
 
         .lic-note a { color: #fff; margin-left: 8px; }
 
+        ::selection { background: rgba(56, 189, 248, 0.35); color: #fff; }
+
+        /* 滚动渐显：仅在现代支持 scroll-driven animation 的浏览器生效，
+           不支持时内容始终可见，不影响功能。 */
+        @keyframes reveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @supports (animation-timeline: view()) and (prefers-reduced-motion: no-preference) {
+            .cards li,
+            .contact__card,
+            .duo .block {
+                animation: reveal linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 40%;
+            }
+        }
+
         /* ===== 响应式 ===== */
         #install { scroll-margin-top: 84px; }
 
@@ -812,6 +831,11 @@
             .page, .contact, .disclaimer-wrap, .topbar__in, .hero__inner { padding-left: 18px; padding-right: 18px; }
             .block { margin-top: 44px; }
             .duo { margin-top: 44px; }
+        }
+
+        @media (max-width: 460px) {
+            pre { font-size: 0.82rem; }
+            pre, .chips { padding-left: 16px; padding-right: 16px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
