@@ -6,7 +6,7 @@
 #
 # 画面里的输出由 scripts/demo/package.py + install.py 回放（文案/配色/进度条格式取自
 # Summerwave 0.4.3 的真实输出），所以不联网、不改本机安装，每次录出来都一样。
-# 回放程序的说明见 replay.py 开头。
+# 回放程序见 package.py / install.py。
 Output "/tmp/sw-demo1.mp4"
 
 # 白底 + 标准 ANSI 配色：wave 用的就是 31/32/33/35/36/90/91 这些基本色，
